@@ -1,6 +1,6 @@
 +++
 title = "CI/CD for data science"
-[taxonomies]
+slug = "cicd-for-data-science"
 categories = ["Technology", "Data Science"]
 +++
 

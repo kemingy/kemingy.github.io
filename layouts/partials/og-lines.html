@@ -1,0 +1,47 @@
+{{- $maxW := 26 -}}
+{{- $clean := replaceRE "^[[:space:]]+|[[:space:]]+$" "" .Title -}}
+{{- $lines := slice -}}
+{{- $line := "" -}}
+{{- range $w := (split $clean " ") -}}
+  {{- $ww := partial "og-width.html" $w -}}
+  {{- if gt $ww $maxW -}}
+    {{- if ne $line "" }}{{ $lines = $lines | append $line }}{{ $line = "" }}{{ end -}}
+    {{- $cur := "" -}}
+    {{- $curW := 0 -}}
+    {{- $runes := split $w "" -}}
+    {{- range $i, $r := $runes -}}
+      {{- $rw := partial "og-width.html" $r -}}
+      {{- if and (ne $cur "") (gt (add $curW $rw) $maxW) -}}
+        {{- $lines = $lines | append $cur -}}
+        {{- $cur = "" -}}{{- $curW = 0 -}}
+      {{- end -}}
+      {{- $cur = print $cur $r -}}
+      {{- $curW = add $curW $rw -}}
+      {{- if eq (add $i 1) (len $runes) }}{{ $line = $cur }}{{ end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $cand := $w -}}
+    {{- if ne $line "" }}{{ $cand = print $line " " $w }}{{ end -}}
+    {{- if and (ne $line "") (gt (partial "og-width.html" $cand) $maxW) -}}
+      {{- $lines = $lines | append $line -}}
+      {{- $line = $w -}}
+    {{- else -}}
+      {{- $line = $cand -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if ne $line "" }}{{ $lines = $lines | append $line }}{{ end -}}
+{{- if lt (len $lines) 1 }}{{ $lines = slice $clean }}{{ end -}}
+{{- $result := $lines -}}
+{{- if gt (len $lines) 4 -}}
+  {{- $head := first 4 $lines -}}
+  {{- $last := index $head 3 -}}
+  {{- $kept := "" -}}
+  {{- range $ch := (split $last "") -}}
+    {{- $try := print $kept $ch -}}
+    {{- if le (partial "og-width.html" (print $try "…")) $maxW -}}{{- $kept = $try -}}{{- end -}}
+  {{- end -}}
+  {{- $head = first 3 $head -}}
+  {{- $result = $head | append (print $kept "…") -}}
+{{- end -}}
+{{- return $result -}}

@@ -1,0 +1,2 @@
+{{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
+{{ define "main" }}<section class="shell listing"><p class="eyebrow">Browse by topic</p><h1>{{ .Title }}</h1><div class="tag-cloud">{{ range .Data.Terms.Alphabetical }}<a class="tag-pill" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>{{ end }}</div></section>{{ end }}

@@ -6,6 +6,13 @@ on:
   pull_request:
     branches: [blog]
   workflow_dispatch:
+  schedule:
+    # Fallback polling in case an issue webhook is missed.
+    - cron: "17 */6 * * *"
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled]
+  issue_comment:
+    types: [created, edited, deleted]
 
 concurrency:
   group: ${{ github.ref }}-${{ github.workflow }}
@@ -16,29 +23,48 @@ permissions:
   pages: write
   id-token: write
 
+env:
+  BASE_URL: https://blog.mapotofu.org/
+  ISITE_VERSION: v0.5.1
+  HUGO_VERSION: v0.173.2
+  ISITE_USER: kemingy
+  ISITE_REPO: kemingy.github.io
+  ISITE_CREATOR: kemingy
+  ISITE_STATE: open
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      ZOLA_VERSION: v0.20.0
-      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      - uses: actions/checkout@v7
+      - name: Install isite and Hugo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$ISITE_VERSION" --repo kemingy/isite \
+            -p "isite_${ISITE_VERSION#v}_linux_amd64.tar.gz" -O- \
+            | sudo tar -xz -C /usr/local/bin isite
+          HUGO_ASSET="hugo_extended_${HUGO_VERSION#v}_linux-amd64.tar.gz"
+          gh release download "$HUGO_VERSION" --repo gohugoio/hugo \
+            -p "$HUGO_ASSET" -O- | sudo tar -xz -C /usr/local/bin hugo
+          hugo version
+      - name: Generate posts from GitHub issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/sync-isite.sh
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
         id: pages
       - name: build pages
         run: |
-          gh release download $ZOLA_VERSION --repo getzola/zola -p '*x86_64-unknown-linux*' -O- | tar -xz -C /tmp && mv /tmp/zola /usr/local/bin
-          zola build --base-url "${{ steps.pages.outputs.base_url }}"
-          cd public && touch .nojekyll
+          hugo --baseURL "${{ env.BASE_URL }}" --cleanDestinationDir
+          touch public/.nojekyll
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "public"
   deploy:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -47,4 +73,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

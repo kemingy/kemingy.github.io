@@ -1,6 +1,6 @@
 +++
 title = "Long Time No See"
-[taxonomies]
+slug = "long-time-no-see"
 categories = ["Life"]
 +++
 

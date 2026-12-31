@@ -1,6 +1,6 @@
 +++
 title = "The worst practice for software engineering"
-[taxonomies]
+slug = "worst-practice"
 categories = ["Technology"]
 +++
 

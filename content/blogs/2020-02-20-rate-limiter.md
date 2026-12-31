@@ -1,6 +1,6 @@
 +++
 title = "Rate Limiter Implementation"
-[taxonomies]
+slug = "rate-limiter"
 categories = ["Technology"]
 +++
 

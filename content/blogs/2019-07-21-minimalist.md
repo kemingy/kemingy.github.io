@@ -1,6 +1,6 @@
 +++
 title = "极简流浪生活"
-[taxonomies]
+slug = "minimalist"
 categories = ["Life"]
 +++
 

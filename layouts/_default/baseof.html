@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
+  {{ $summary := partial "post-summary.html" . }}
+  {{ $desc := (or .Description $summary) | default .Site.Params.description | plainify | replaceRE "[\\r\\n\\t]+" " " | truncate 200 }}
+  <meta name="description" content="{{ $desc }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  {{ if and .IsPage (eq .Section "blogs") }}<meta property="article:section" content="blogs">
+  {{ $updated := .Date }}{{ with .Params.contentKey }}{{ $updated = $.Lastmod }}{{ end }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+  <meta property="article:modified_time" content="{{ $updated.Format "2006-01-02T15:04:05-07:00" }}">{{ end }}
+  {{ $ogImage := "" }}{{ with .Params.cover.image }}{{ $ogImage = absURL . }}{{ else with .OutputFormats.Get "OGImage" }}{{ $ogImage = .Permalink }}{{ end }}
+  {{ with $ogImage }}<meta property="og:image" content="{{ . }}">{{ end }}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ .Title }}">
+  <meta name="twitter:description" content="{{ $desc }}">
+  {{ with $ogImage }}<meta name="twitter:image" content="{{ . }}">{{ end }}
+  {{ with site.Home.OutputFormats.Get "RSS" }}<link rel="alternate" type="application/atom+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+  {{ block "head" . }}{{ end }}
+</head>
+<body>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="{{ "" | relURL }}"><span>{{ .Site.Title }}</span></a>
+    <nav class="nav" aria-label="Main navigation"><a href="{{ "" | relURL }}">Writing</a><a href="{{ "archive/" | relURL }}">Archive</a><a href="{{ "categories/" | relURL }}">Categories</a><a href="{{ "projects/" | relURL }}">Projects</a><a href="{{ "about/" | relURL }}">About</a><a href="{{ "search/" | relURL }}">Search</a><button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>◐</button></nav>
+  </div></header>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer class="site-footer shell"><span>© {{ now.Year }} {{ .Site.Params.author }}</span><a href="{{ "atom.xml" | relURL }}">RSS</a></footer>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="{{ "js/site.js" | relURL }}" defer></script>
+  {{ block "scripts" . }}{{ end }}
+</body>
+</html>

@@ -1,0 +1,14 @@
+{{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
+{{ define "main" }}
+<section class="shell listing">
+  <p class="eyebrow">Archive</p>
+  <h1>{{ .Title }}</h1>
+  {{ $posts := (where .Site.RegularPages "Section" "blogs").ByDate.Reverse }}
+  {{ $year := "" }}
+  {{ range $posts }}
+    {{ $y := .Date.Format "2006" }}
+    {{ if ne $y $year }}<h2 class="archive-year">{{ $y }}</h2>{{ $year = $y }}{{ end }}
+    {{ partial "post-row.html" . }}
+  {{ end }}
+</section>
+{{ end }}

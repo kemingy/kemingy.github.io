@@ -1,6 +1,6 @@
 +++
 title = "Relevance: from TFIDF to BM25"
-[taxonomies]
+slug = "relevance-from-tfidf-to-bm25"
 categories = ["Technology", "Note"]
 +++
 

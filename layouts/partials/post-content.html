@@ -1,0 +1,7 @@
+{{- if .Params.contentKey -}}
+  {{- with index hugo.Data.posts .Params.contentKey -}}
+    {{- .bodyHTML | safeHTML -}}
+  {{- end -}}
+{{- else -}}
+  {{- .Content -}}
+{{- end -}}

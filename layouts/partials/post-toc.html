@@ -1,0 +1,7 @@
+{{- $toc := .TableOfContents -}}
+{{- with .Params.contentKey -}}
+  {{- with index hugo.Data.posts . -}}
+    {{- with .tocHTML -}}{{- $toc = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $toc -}}

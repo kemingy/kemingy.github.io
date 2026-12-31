@@ -1,6 +1,6 @@
 +++
 title = "填坑一个 Java 项目"
-[taxonomies]
+slug = "refactor-java-project"
 categories = ["Design Pattern", "Technology", "Programming Language"]
 +++
 

@@ -1,6 +1,6 @@
 +++
 title = "Why not multiprocessing"
-[taxonomies]
+slug = "python-multiprocessing"
 categories = ["Technology", "Python"]
 +++
 

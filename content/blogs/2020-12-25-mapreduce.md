@@ -1,6 +1,6 @@
 +++
 title = "Note for MapReduce"
-[taxonomies]
+slug = "mapreduce"
 categories = ["Paper"]
 +++
 

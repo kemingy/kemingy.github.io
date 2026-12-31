@@ -1,0 +1,2 @@
+{{- $summary := partial "post-summary.html" . -}}
+<article class="post-row"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time><div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ $summary | truncate 150 }}</p></div><span class="row-arrow">↗</span></article>

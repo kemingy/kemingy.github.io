@@ -1,6 +1,6 @@
 +++
 title = "NLP with Deep Learning"
-[taxonomies]
+slug = "deeplearningnlp"
 categories = ["Note", "Deep Learning", "NLP"]
 +++
 

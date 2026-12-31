@@ -1,0 +1,2 @@
+{{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
+{{ define "main" }}<section class="shell listing"><p class="eyebrow">Writing</p><h1>{{ .Title }}</h1><div class="post-list">{{ range .Pages }}{{ partial "post-row.html" . }}{{ end }}</div></section>{{ end }}

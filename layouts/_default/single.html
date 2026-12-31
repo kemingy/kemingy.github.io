@@ -1,0 +1,27 @@
+{{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
+{{ define "main" }}
+{{ $toc := partial "post-toc.html" . }}
+<article class="article shell">
+  <div class="article-header">
+    <p class="eyebrow">{{ with index .Params.categories 0 }}<a href="{{ printf "categories/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ else with index .Params.tags 0 }}<a href="{{ printf "tags/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ else }}{{ if eq $.Section "blogs" }}Article{{ else }}{{ $.Title }}{{ end }}{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ if eq .Section "blogs" }}<div class="article-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time><span>·</span><span>{{ .ReadingTime }} min read</span>{{ with .Params.issueURL }}<span>·</span><a href="{{ . }}">Original issue</a>{{ end }}</div>{{ end }}
+  </div>
+  {{ if in $toc "<li>" }}<details class="article-toc-mobile"><summary><span class="toc-summary-icon" aria-hidden="true"></span><span>On this page</span><span class="toc-summary-chevron" aria-hidden="true">⌄</span></summary>{{ replace $toc `id="TableOfContents"` `class="mobile-table-of-contents"` | safeHTML }}</details>{{ end }}
+  <div class="article-layout">
+    <div class="prose">
+      {{ partial "post-content.html" . }}
+      {{ if eq .Section "blogs" }}
+        {{ partial "isite-engagement.html" . }}
+        <nav class="post-nav" aria-label="Post navigation">
+          <div class="post-nav-prev">{{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><span>← Previous</span><strong>{{ .Title }}</strong></a>{{ end }}</div>
+          <div class="post-nav-next">{{ with .NextInSection }}<a href="{{ .RelPermalink }}"><span>Next →</span><strong>{{ .Title }}</strong></a>{{ end }}</div>
+        </nav>
+      {{ end }}
+    </div>
+    {{ if in $toc "<li>" }}
+      <aside class="article-toc article-toc-desktop" aria-label="Table of contents"><p class="toc-label">On this page</p>{{ $toc | safeHTML }}</aside>
+    {{ end }}
+  </div>
+</article>
+{{ end }}
