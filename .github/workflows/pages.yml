@@ -25,8 +25,8 @@ permissions:
 
 env:
   BASE_URL: https://blog.mapotofu.org/
-  ISITE_VERSION: v0.4.2
-  HUGO_VERSION: v0.165.0
+  ISITE_VERSION: v0.5.1
+  HUGO_VERSION: v0.173.2
   ISITE_USER: kemingy
   ISITE_REPO: kemingy.github.io
   ISITE_CREATOR: kemingy
@@ -36,7 +36,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install isite and Hugo
         env:
           GH_TOKEN: ${{ github.token }}
@@ -53,7 +53,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: ./scripts/sync-isite.sh
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
         id: pages
       - name: Generate OG images for legacy posts
         run: make og
@@ -62,7 +62,7 @@ jobs:
           hugo --baseURL "${{ env.BASE_URL }}" --cleanDestinationDir
           touch public/.nojekyll
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "public"
   deploy:
@@ -75,4 +75,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -1,5 +1,7 @@
+ISITE_BIN ?= isite
+
 og:
-	go -C scripts/legacy-og run . -content "$(CURDIR)/content/blogs" -out "$(CURDIR)/static/images/og" -site-title "Cyanide" -author "kemingy"
+	ISITE_BIN="$(ISITE_BIN)" python3 scripts/gen-legacy-og.py
 
 build: og
 	hugo
