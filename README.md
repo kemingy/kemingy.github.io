@@ -19,7 +19,7 @@ With `ISITE_STATE=open` (default), closing an issue removes it from the site and
 
 ## Local development
 
-Requires Hugo (extended) and the `isite` binary on `PATH` for fetching issues:
+Requires Hugo extended (`v0.165.0`, matching the isite README) and the `isite` binary (`v0.4.2`) on `PATH` for fetching issues:
 
 ```bash
 make build          # build tracked legacy content only

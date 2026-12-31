@@ -25,7 +25,8 @@ permissions:
 
 env:
   BASE_URL: https://blog.mapotofu.org/
-  ISITE_VERSION: 0.4.2
+  ISITE_VERSION: v0.4.2
+  HUGO_VERSION: v0.165.0
   ISITE_USER: kemingy
   ISITE_REPO: kemingy.github.io
   ISITE_CREATOR: kemingy
@@ -36,18 +37,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: '0.164.0'
-          extended: true
-      - name: Install isite
+      - name: Install isite and Hugo
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download "v${ISITE_VERSION}" --repo kemingy/isite \
-            -p "isite_${ISITE_VERSION}_linux_amd64.tar.gz" -O- \
+          gh release download "$ISITE_VERSION" --repo kemingy/isite \
+            -p "isite_${ISITE_VERSION#v}_linux_amd64.tar.gz" -O- \
             | sudo tar -xz -C /usr/local/bin isite
+          HUGO_ASSET="hugo_extended_${HUGO_VERSION#v}_linux-amd64.tar.gz"
+          gh release download "$HUGO_VERSION" --repo gohugoio/hugo \
+            -p "$HUGO_ASSET" -O- | sudo tar -xz -C /usr/local/bin hugo
+          hugo version
       - name: Generate posts from GitHub issues
         env:
           GH_TOKEN: ${{ github.token }}
