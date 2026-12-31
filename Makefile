@@ -1,12 +1,7 @@
-ISITE_BIN ?= isite
-
-og:
-	ISITE_BIN="$(ISITE_BIN)" python3 scripts/gen-legacy-og.py
-
-build: og
+build:
 	hugo
 
-serve: og
+serve:
 	hugo server
 
 isite:

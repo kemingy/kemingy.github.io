@@ -1,0 +1,3 @@
+{{- $s := . -}}
+{{- $nonASCII := len (split (replaceRE "[\\x00-\\x7F]" "" $s) "") -}}
+{{- return add (len (split $s "")) $nonASCII -}}

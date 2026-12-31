@@ -19,6 +19,7 @@ publishDate = [":filename", ":default"]
 
 [outputs]
 home = ["HTML", "JSON", "RSS"]
+page = ["HTML", "OGImage"]
 section = ["HTML"]
 taxonomy = ["HTML"]
 term = ["HTML"]
@@ -30,6 +31,12 @@ isHTML = false
 isPlainText = true
 rel = "alternate"
 noUgly = true
+
+[outputFormats.OGImage]
+mediaType = "image/svg+xml"
+baseName = "og"
+isHTML = false
+isPlainText = true
 
 [params]
 description = "Notes on software, systems, machine learning, and life."
