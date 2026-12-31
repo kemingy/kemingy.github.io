@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f5f5f5"/>
-  <rect x="0" y="0" width="28" height="630" fill="#f6821f"/>
-  <text x="100" y="150" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#f6821f">CYANIDE</text>
-  <text x="100" y="310" font-family="Arial, sans-serif" font-size="76" font-weight="700" fill="#1d1d1d">Ideas worth keeping.</text>
-  <text x="100" y="405" font-family="Arial, sans-serif" font-size="76" font-weight="700" fill="#f6821f">Stories worth sharing.</text>
-  <text x="100" y="530" font-family="Arial, sans-serif" font-size="24" fill="#696965">Software · systems · machine learning · life</text>
-</svg>

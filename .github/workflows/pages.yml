@@ -55,6 +55,8 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
         id: pages
+      - name: Generate OG images for legacy posts
+        run: make og
       - name: build pages
         run: |
           hugo --baseURL "${{ env.BASE_URL }}" --cleanDestinationDir

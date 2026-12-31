@@ -17,11 +17,12 @@
   {{ if and .IsPage (eq .Section "blogs") }}<meta property="article:section" content="blogs">
   {{ $updated := .Date }}{{ with .Params.contentKey }}{{ $updated = $.Lastmod }}{{ end }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
   <meta property="article:modified_time" content="{{ $updated.Format "2006-01-02T15:04:05-07:00" }}">{{ end }}
-  {{ with .Params.cover.image }}<meta property="og:image" content="{{ absURL . }}">{{ else }}<meta property="og:image" content="{{ "images/og-default.svg" | absURL }}">{{ end }}
+  {{ $ogImage := .Params.cover.image }}{{ if and (not $ogImage) .IsPage (eq .Section "blogs") }}{{ $ogImage = printf "images/og/%s.svg" .Slug }}{{ end }}
+  {{ with $ogImage }}<meta property="og:image" content="{{ absURL . }}">{{ end }}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ .Title }}">
   <meta name="twitter:description" content="{{ $desc }}">
-  {{ with .Params.cover.image }}<meta name="twitter:image" content="{{ absURL . }}">{{ else }}<meta name="twitter:image" content="{{ "images/og-default.svg" | absURL }}">{{ end }}
+  {{ with $ogImage }}<meta name="twitter:image" content="{{ absURL . }}">{{ end }}
   {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/atom+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}
   <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
   {{ block "head" . }}{{ end }}
