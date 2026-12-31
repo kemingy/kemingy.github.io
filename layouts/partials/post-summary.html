@@ -4,4 +4,5 @@
     {{- $summary = .bodyHTML | plainify | htmlUnescape -}}
   {{- end -}}
 {{- end -}}
+{{- $summary = $summary | replaceRE "[\\r\\n\\t]+" " " -}}
 {{- return $summary -}}
