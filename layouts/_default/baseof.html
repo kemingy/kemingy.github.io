@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="{{ .Title }}">
   <meta name="twitter:description" content="{{ $desc }}">
   {{ with $ogImage }}<meta name="twitter:image" content="{{ . }}">{{ end }}
-  {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/atom+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}
+  {{ with site.Home.OutputFormats.Get "RSS" }}<link rel="alternate" type="application/atom+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}
   <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
   {{ block "head" . }}{{ end }}
 </head>
