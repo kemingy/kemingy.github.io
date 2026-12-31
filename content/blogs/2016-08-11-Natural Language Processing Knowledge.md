@@ -1,6 +1,6 @@
 +++
 title = "Basic NLP Knowledge"
-[taxonomies]
+slug = "natural-language-processing-knowledge"
 categories = ["Note", "Deep Learning", "NLP"]
 +++
 

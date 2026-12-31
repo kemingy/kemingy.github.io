@@ -1,0 +1,40 @@
+baseURL = "https://blog.mapotofu.org/"
+title = "Cyanide"
+locale = "en-us"
+timeZone = "UTC"
+enableRobotsTXT = true
+enableEmoji = true
+paginate = 8
+
+[taxonomies]
+category = "categories"
+tag = "tags"
+
+[permalinks]
+blogs = "/blogs/:slug/"
+
+[frontmatter]
+date = [":filename", ":default"]
+publishDate = [":filename", ":default"]
+
+[outputs]
+home = ["HTML", "JSON", "RSS"]
+section = ["HTML"]
+taxonomy = ["HTML"]
+term = ["HTML"]
+
+[outputFormats.RSS]
+mediaType = "application/rss+xml"
+baseName = "atom"
+isHTML = false
+isPlainText = true
+rel = "alternate"
+noUgly = true
+
+[params]
+description = "Notes on software, systems, machine learning, and life."
+author = "Keming"
+mainSections = ["blogs"]
+
+[markup.goldmark.renderer]
+unsafe = true

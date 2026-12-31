@@ -1,0 +1,10 @@
+{{ define "title" }}Writing · {{ .Site.Title }}{{ end }}
+{{ define "main" }}
+<section class="shell listing">
+  <p class="eyebrow">Archive</p>
+  <h1>Writing</h1>
+  <p class="listing-intro">Notes, experiments, and things I want to remember.</p>
+  {{ $posts := where .Site.RegularPages "Section" "blogs" }}{{ $pager := .Paginate $posts }}<div class="post-list">{{ range $pager.Pages }}{{ partial "post-row.html" . }}{{ end }}</div>
+  {{ if gt .Paginator.TotalPages 1 }}<nav class="pagination" aria-label="Writing pages">{{ with .Paginator.Prev }}<a href="{{ .URL }}">← Newer</a>{{ end }}<span>Page {{ .Paginator.PageNumber }} of {{ .Paginator.TotalPages }}</span>{{ with .Paginator.Next }}<a href="{{ .URL }}">Older →</a>{{ end }}</nav>{{ end }}
+</section>
+{{ end }}

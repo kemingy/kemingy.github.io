@@ -1,0 +1,5 @@
+{{- $pages := where .Site.RegularPages "Section" "blogs" -}}[
+{{- range $index, $page := $pages -}}{{ if $index }},{{ end -}}
+{{- $summary := partial "post-summary.html" $page -}}
+{"title":{{ $page.Title | jsonify }},"url":{{ $page.RelPermalink | jsonify }},"date":{{ $page.Date.Format "2006-01-02" | jsonify }},"summary":{{ $summary | truncate 200 | jsonify }},"text":{{ $summary | plainify | jsonify }}}
+{{- end -}}]

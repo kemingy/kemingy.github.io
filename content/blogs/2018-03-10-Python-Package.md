@@ -1,6 +1,6 @@
 +++
 title = "Python Package"
-[taxonomies]
+slug = "python-package"
 categories = ["Note"]
 +++
 

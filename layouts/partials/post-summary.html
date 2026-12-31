@@ -1,0 +1,7 @@
+{{- $summary := .Summary | plainify -}}
+{{- with .Params.contentKey -}}
+  {{- with index hugo.Data.posts . -}}
+    {{- $summary = .bodyHTML | plainify | htmlUnescape -}}
+  {{- end -}}
+{{- end -}}
+{{- return $summary -}}

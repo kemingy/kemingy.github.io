@@ -1,6 +1,6 @@
 +++
 title = "PyChon China 2022 - envd"
-[taxonomies]
+slug = "pycon-china-2022-envd"
 categories = ["Technology", "Python"]
 +++
 

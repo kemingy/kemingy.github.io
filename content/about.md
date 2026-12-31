@@ -1,5 +1,6 @@
 +++
-template = "blank.html"
+title = "About"
+layout = "about"
 +++
 
 ## About me

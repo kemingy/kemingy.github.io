@@ -1,3 +1,4 @@
 +++
-template = "archive.html"
+title = "Archive"
+layout = "archive"
 +++

@@ -1,6 +1,6 @@
 +++
 title = "Python Descriptor Short Note"
-[taxonomies]
+slug = "python-descriptor"
 categories = ["Technology"]
 +++
 

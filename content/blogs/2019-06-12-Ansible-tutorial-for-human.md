@@ -1,6 +1,6 @@
 +++
 title = "Ansible tutorial for human"
-[taxonomies]
+slug = "ansible-tutorial-for-human"
 categories = ["Technology", "DevOps"]
 +++
 

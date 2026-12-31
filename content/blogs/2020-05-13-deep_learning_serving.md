@@ -1,6 +1,6 @@
 +++
 title = "Deep Learning Serving Framework"
-[taxonomies]
+slug = "deep-learning-serving"
 categories = ["Deep Learning", "Technology", "Data Science"]
 +++
 

@@ -1,6 +1,6 @@
 +++
 title = "Deep Learning Applications"
-[taxonomies]
+slug = "deep-learning-applications"
 categories = ["Deep Learning"]
 +++
 

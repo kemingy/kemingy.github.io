@@ -1,6 +1,6 @@
 +++
 title = "变量命名规则"
-[taxonomies]
+slug = "variable-name"
 categories = ["Note", "Technology", "Translation"]
 +++
 

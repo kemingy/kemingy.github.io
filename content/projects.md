@@ -1,5 +1,5 @@
 +++
-template = "blank.html"
+title = "Projects"
 +++
 
 ## [MOSEC](https://github.com/mosecorg/mosec)

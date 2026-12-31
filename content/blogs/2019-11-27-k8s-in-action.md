@@ -1,6 +1,6 @@
 +++
 title = "Kubernetes in action note"
-[taxonomies]
+slug = "k8s-in-action"
 categories = ["Technology"]
 +++
 

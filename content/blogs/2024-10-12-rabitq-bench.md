@@ -1,6 +1,6 @@
 +++
 title = "Improve an algorithm performance step by step"
-[taxonomies]
+slug = "rabitq-bench"
 categories = ["Technology", "Rust"]
 +++
 

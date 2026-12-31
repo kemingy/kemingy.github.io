@@ -1,6 +1,6 @@
 +++
 title = "Recommendation System Checklist"
-[taxonomies]
+slug = "recsys-checklist"
 categories = ["Note", "Deep Learning", "NLP"]
 +++
 

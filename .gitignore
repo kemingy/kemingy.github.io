@@ -14,3 +14,9 @@ Cargo.lock
 
 # Generated Files
 public/
+.hugo_build.lock
+/output/
+/data/posts/
+/data/comments/
+/content/blogs/issue-*.md
+/static/images/og/issue-*.svg

@@ -1,6 +1,6 @@
 +++
 title = "Deep Learning Serving Benchmark"
-[taxonomies]
+slug = "serving-benchmark"
 categories = ["Deep Learning", "Technology", "Data Science"]
 +++
 
